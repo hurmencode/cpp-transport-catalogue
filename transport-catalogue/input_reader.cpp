@@ -106,15 +106,12 @@ void InputReader::ApplyCommands([[maybe_unused]] catalogue::TransportCatalogue& 
     for(const auto& request : commands_) {
         if(request.command == "Stop") {
             catalogue.AddStop(request.id, ParseCoordinates(request.description));
-        }else{
-            continue;
         }
     }
+
     for(const auto& request : commands_) {
         if(request.command == "Bus") {
             catalogue.AddBus(request.id, ParseRoute(request.description));
-        }else{
-            continue;
         }
     }
 }

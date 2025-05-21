@@ -46,7 +46,7 @@ class TransportCatalogue {
 	std::set<std::string_view> GetBusesOfStop(const Stop& stop) const;
 
 	void SetStopsDistance(const Stop* stop_lhs, const Stop* stop_rhs, int distance);
-    int GetStopsDistance(const Stop* stop_lhs, const Stop* stop_rhs)const;
+	int GetStopsDistance(const Stop* stop_lhs, const Stop* stop_rhs)const;
 	
 	private:
 	

@@ -57,6 +57,26 @@ std::vector<std::string_view> Split(std::string_view string, char delim) {
     return result;
 }
 
+std::deque<std::pair<int, std::string>> ParseDistDiscription (std::string_view str){
+    std::vector<std::string_view> splited_description = Split(str, ',');
+    if(splited_description.size()<=2){// первые 2 элемента это координаты, если больше ничего нет возврат пустоты
+        return {};
+    }
+
+    std::deque<std::pair<int, std::string>> result;  //дек (расстояние - остановка)
+
+    const size_t vec_size = splited_description.size();
+
+    for(size_t i = 2; i<vec_size; ++i){ //первые 2 элемента это координаты, начинаем с третьего элемента
+        std::string temp{splited_description[i].data(),splited_description[i].size()};
+        int distance = std::stoi(temp.substr(0, temp.find('m')));
+        std::string stop_name = temp.substr(temp.find_first_not_of(' ', temp.find('o') + 1));
+        result.push_back({distance, stop_name});
+    }
+
+    return result;
+}
+
 /**
  * Парсит маршрут.
  * Для кольцевого маршрута (A>B>C>A) возвращает массив названий остановок [A,B,C,A]
@@ -103,9 +123,18 @@ void InputReader::ParseLine(std::string_view line) {
 }
 
 void InputReader::ApplyCommands([[maybe_unused]] catalogue::TransportCatalogue& catalogue) const {
+    std::unordered_map <std::string_view, std::deque<std::pair<int, std::string>>> stop_to_stop_distances; //остановка - дек(расстояние-остановка)
+
     for(const auto& request : commands_) {
         if(request.command == "Stop") {
             catalogue.AddStop(request.id, ParseCoordinates(request.description));
+            stop_to_stop_distances[request.id] = ParseDistDiscription(request.description);
+        }
+    }
+
+    for(const auto& [stop_first, deque_of_stops]:stop_to_stop_distances){ // заполняем расстояния между остановками
+        for(const auto& [distance, stop_second]:deque_of_stops){
+            catalogue.SetStopsDistance(catalogue.FindStop(stop_first),catalogue.FindStop(stop_second),distance);
         }
     }
 

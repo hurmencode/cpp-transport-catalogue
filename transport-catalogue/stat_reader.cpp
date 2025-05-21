@@ -14,13 +14,14 @@ void ParseAndPrintStat(const catalogue::TransportCatalogue& transport_catalogue,
             output<< request <<": "<<inf->stops_on_route
                                 <<" stops on route, "<< inf->unique_stops
                                 <<" unique stops, " << inf->route_lengh
-                                <<" route length"<<std::endl;
+                                <<" route length, "<< inf->curv
+                                << " curvature" <<std::endl;
         }
     }
                         
     if(parsed_request == "Stop"){
         auto stop = transport_catalogue.FindStop(request_data);
-        if(stop==nullptr){
+        if(stop == nullptr){
             output<< request <<": not found"<<std::endl;                    
         }else if(transport_catalogue.GetBusesOfStop(*stop).size()==0){
             output<< request <<": no buses"<<std::endl;                    

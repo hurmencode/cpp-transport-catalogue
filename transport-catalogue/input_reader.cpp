@@ -59,7 +59,7 @@ std::vector<std::string_view> Split(std::string_view string, char delim) {
 
 std::deque<std::pair<int, std::string>> ParseDistDiscription (std::string_view str){
     std::vector<std::string_view> splited_description = Split(str, ',');
-    if(splited_description.size()<=2){// первые 2 элемента это координаты, если больше ничего нет возврат пустоты
+    if(splited_description.size() <= 2){// первые 2 элемента это координаты, если больше ничего нет возврат пустоты
         return {};
     }
 
@@ -67,11 +67,11 @@ std::deque<std::pair<int, std::string>> ParseDistDiscription (std::string_view s
 
     const size_t vec_size = splited_description.size();
 
-    for(size_t i = 2; i<vec_size; ++i){ //первые 2 элемента это координаты, начинаем с третьего элемента
-        std::string temp{splited_description[i].data(),splited_description[i].size()};
+    for(size_t i = 2; i < vec_size; ++i){ //первые 2 элемента это координаты, начинаем с третьего элемента
+        std::string temp{splited_description[i].data(), splited_description[i].size()};
         int distance = std::stoi(temp.substr(0, temp.find('m')));
         std::string stop_name = temp.substr(temp.find_first_not_of(' ', temp.find('o') + 1));
-        result.push_back({distance, stop_name});
+        result.push_back( {distance, stop_name} );
     }
 
     return result;

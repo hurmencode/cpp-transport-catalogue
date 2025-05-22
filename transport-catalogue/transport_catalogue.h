@@ -22,18 +22,22 @@ struct Bus{
 };
 
 struct Info{
-	std::string name;
+	std::string_view name;
 	std::size_t stops_on_route;
 	std::size_t unique_stops;
 	int route_lengh;
 	double curv;
 };
 
+struct Route{
+	int lengh;
+	double curvature;
+};
+
 class TransportCatalogue {
 	public:
 	
 	void AddStop(std::string_view stop_name, const Coordinates& coordinates);
-	void AddStop(std::string_view stop_name, const Coordinates& coordinates, int );
 	const Stop* FindStop(std::string_view stop_name) const;
 	
 	void AddBus(std::string_view bus_name, const std::vector<std::string_view>& stops);
@@ -41,9 +45,9 @@ class TransportCatalogue {
 
 	const Info* GetInfoRoute(std::string_view request) const;
 
-	std::pair<int, double> GetBusDistAndCurvature(const Bus* bus)const;
+	Route GetBusDistAndCurvature(const Bus* bus)const;
 	
-	std::set<std::string_view> GetBusesOfStop(const Stop& stop) const;
+	std::unordered_set<std::string_view> GetBusesOfStop(const Stop& stop) const;
 
 	void SetStopsDistance(const Stop* stop_lhs, const Stop* stop_rhs, int distance);
 	int GetStopsDistance(const Stop* stop_lhs, const Stop* stop_rhs)const;
@@ -69,7 +73,7 @@ class TransportCatalogue {
 	std::deque<Info> all_info_ruote;
 	std::unordered_map<std::string_view, const Info* , std::hash<std::string_view>> info_route;
 
-	std::unordered_map<const Stop*, std::set<std::string_view>> stop_to_busname_;
+	std::unordered_map<const Stop*, std::unordered_set<std::string_view>> stop_to_busname_;
 
 	std::unordered_map<std::pair<const Stop*, const Stop*>, int, StopsDistanceHasher> stops_distances_;
 };

@@ -26,8 +26,9 @@ void ParseAndPrintStat(const catalogue::TransportCatalogue& transport_catalogue,
         }else if(transport_catalogue.GetBusesOfStop(*stop).size()==0){
             output<< request <<": no buses"<<std::endl;                    
         }else{
+            std::set<std::string_view> buses(transport_catalogue.GetBusesOfStop(*stop).begin(), transport_catalogue.GetBusesOfStop(*stop).end());
             output<< request <<": buses ";
-            for(const std::string_view bus: transport_catalogue.GetBusesOfStop(*stop)){
+            for(const std::string_view bus: buses){
                 output << bus <<" ";
             }
             output << std::endl;

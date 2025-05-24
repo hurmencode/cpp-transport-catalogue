@@ -29,7 +29,7 @@ struct Info{
 	double curv;
 };
 
-struct Route{
+struct LenghRoute{
 	int lengh;
 	double curvature;
 };
@@ -42,10 +42,11 @@ class TransportCatalogue {
 	
 	void AddBus(std::string_view bus_name, const std::vector<std::string_view>& stops);
 	const Bus* FindBus(std::string_view bus_name) const;
+	void AddInfoRoute(std::string_view bus_name, const std::vector<std::string_view>& stops);
 
 	const Info* GetInfoRoute(std::string_view request) const;
 
-	Route GetBusDistAndCurvature(const Bus* bus)const;
+	LenghRoute GetBusDistAndCurvature(const Bus* bus)const;
 	
 	std::unordered_set<std::string_view> GetBusesOfStop(const Stop& stop) const;
 
@@ -70,7 +71,7 @@ class TransportCatalogue {
 	std::deque<Bus> all_buses_;
 	std::unordered_map<std::string_view, const Bus*, std::hash<std::string_view>> busname_to_bus_;
 
-	std::deque<Info> all_info_ruote;
+	std::deque<Info> all_info_route;
 	std::unordered_map<std::string_view, const Info* , std::hash<std::string_view>> info_route;
 
 	std::unordered_map<const Stop*, std::unordered_set<std::string_view>> stop_to_busname_;

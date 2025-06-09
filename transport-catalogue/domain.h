@@ -37,9 +37,9 @@ struct LenghRoute{
 };
 
 struct StopsPairHasher {
-  size_t operator()(const std::pair<const Stop *, const Stop *>& stops) const;
-  static constexpr int salt_ = 10;
-  std::hash<std::string> hasher_;
+    size_t operator()(const std::pair<const Stop *, const Stop *>& stops) const;
+    static constexpr int salt_ = 10;
+    std::hash<std::string> hasher_;
 };
 
 }

@@ -1,32 +1,36 @@
 #include <iostream>
-#include <string>
+#include <fstream>
+#include <cassert>
 
-#include "input_reader.h"
-#include "stat_reader.h"
+#include "json_reader.h"
 
 using namespace std;
 
+using namespace catalogue;
+using namespace renderer;
+
 int main() {
-    catalogue::TransportCatalogue catalogue;
+    TransportCatalogue catalogue;
+    JsonReader reader;
 
-    int base_request_count;
-    cin >> base_request_count >> ws;
+    std::ifstream j1("s10_final_opentest_1.json");
+    std::ofstream j2("out.json");
+    std::ifstream test("s10_final_opentest_3_answer.json");
 
-    {
-        InputReader reader;
-        for (int i = 0; i < base_request_count; ++i) {
-            string line;
-            getline(cin, line);
-            reader.ParseLine(line);
-        }
-        reader.ApplyCommands(catalogue);
-    }
+    reader.ParseStream(j1);
+    reader.FillCatalogue(catalogue);
+    const Params &render_settings = reader.FillRenderSettings();
 
-    int stat_request_count;
-    cin >> stat_request_count >> ws;
-    for (int i = 0; i < stat_request_count; ++i) {
-        string line;
-        getline(cin, line);
-        ParseAndPrintStat(catalogue, line, cout);
-    }
+    MapRenderer map_renderer(render_settings);
+    RequestHandler handler(catalogue, map_renderer);
+    reader.ParseRequests(handler, j2);
+
+    j2.close();
+    // std::ifstream out("out.json");
+    // std::string line1, line2;
+    // while (std::getline(out, line1) && std::getline(test, line2)) {
+    //     assert(line1 == line2);
+    // }
+
+    // return 0;
 }

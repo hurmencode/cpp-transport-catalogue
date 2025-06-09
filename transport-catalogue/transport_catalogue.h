@@ -8,74 +8,50 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "geo.h"
+#include "domain.h"
 
 namespace catalogue{
-struct Stop{
-	std::string stop_name;
-	Coordinates coordinates;
-};
-
-struct Bus{
-	std::string name;
-	std::vector<const Stop*> stops;
-};
-
-struct Info{
-	std::string_view name;
-	std::size_t stops_on_route;
-	std::size_t unique_stops;
-	int route_lengh;
-	double curv;
-};
-
-struct LenghRoute{
-	int lengh;
-	double curvature;
-};
 
 class TransportCatalogue {
 	public:
 	
-	void AddStop(std::string_view stop_name, const Coordinates& coordinates);
+	void AddStop(std::string_view stop_name, const geo::Coordinates& coordinates);
 	const Stop* FindStop(std::string_view stop_name) const;
 	
-	void AddBus(std::string_view bus_name, const std::vector<std::string_view>& stops);
+	void AddBus(std::string_view bus_name, const std::vector<std::string_view>& stops, bool is_roundtrip);
 	const Bus* FindBus(std::string_view bus_name) const;
 	void AddInfoRoute(std::string_view bus_name, const std::vector<std::string_view>& stops);
 
+	size_t UniqueStopsCount(std::string_view bus_number) const;
 	const Info* GetInfoRoute(std::string_view request) const;
 
 	LenghRoute GetBusDistAndCurvature(const Bus* bus)const;
 	
-	std::unordered_set<std::string_view> GetBusesOfStop(const Stop& stop) const;
+	std::set<std::string_view> GetBusesOfStop(const std::string_view& stop_name) const;
 
 	void SetStopsDistance(const Stop* stop_lhs, const Stop* stop_rhs, int distance);
 	int GetStopsDistance(const Stop* stop_lhs, const Stop* stop_rhs)const;
 	
+	const std::deque<Bus>& GetAllBuses() const;
+
+	std::vector<const Bus*> GetSortedAllNonEmptyRoutes() const;
+  	std::vector<const Stop*> GetSortedAllNonEmptyStops() const;
+
 	private:
 	
 	void FillStopnameToBus(const Bus* bus);
-
-	struct StopsDistanceHasher {
-        size_t operator()(const std::pair <const Stop*, const Stop*> stops) const {
-            size_t stop_first_hash = std::hash<const void*>{}(stops.first);
-            size_t stop_second_hash = std::hash<const void*>{}(stops.second);
-            return stop_first_hash + stop_second_hash; 
-        }
-    };
 	
 	std::deque<Stop> all_stops_;
-	std::unordered_map<std::string_view, const Stop*, std::hash<std::string_view> > stopname_to_stop_;
+	std::unordered_map<std::string_view, Stop*, std::hash<std::string_view> > stopname_to_stop_;
 	
 	std::deque<Bus> all_buses_;
-	std::unordered_map<std::string_view, const Bus*, std::hash<std::string_view>> busname_to_bus_;
+	std::unordered_map<std::string_view, Bus*, std::hash<std::string_view>> busname_to_bus_;
 
-	std::deque<Info> all_info_route;
-	std::unordered_map<std::string_view, const Info* , std::hash<std::string_view>> info_route;
+	std::deque<Info> all_info_route_;
+	std::unordered_map<std::string_view, Info* , std::hash<std::string_view>> info_route_;
 
-	std::unordered_map<const Stop*, std::unordered_set<std::string_view>> stop_to_busname_;
+	std::unordered_map<std::string_view, std::set<std::string_view>> stop_to_busname_;
 
-	std::unordered_map<std::pair<const Stop*, const Stop*>, int, StopsDistanceHasher> stops_distances_;
+	std::unordered_map<std::pair<const Stop*, const Stop*>, int, StopsPairHasher> stops_distances_;
 };
 }

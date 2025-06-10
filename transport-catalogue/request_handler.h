@@ -7,6 +7,7 @@
 #include <unordered_set>
 
 using catalogue::TransportCatalogue;
+using catalogue::Bus;
 using catalogue::Stop;
 using catalogue::Info;
 
@@ -60,11 +61,14 @@ public:
 
     const Stop* GetStop(std::string_view stop_name) const;
 
-    const std::set<std::string_view> GetRoutes(std::string_view stop_name) const;
+    const std::unordered_set<std::string_view> GetRoutes(std::string_view stop_name) const;
 
     svg::Document RenderMap() const;
 
 private:
+    std::vector<const Bus*> GetSortedAllNonEmptyRoutes() const;
+    std::vector<const Stop*> GetSortedAllNonEmptyStops() const;
+    
     const TransportCatalogue &db_;
     const renderer::MapRenderer &renderer_;
 };

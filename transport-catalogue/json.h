@@ -18,7 +18,7 @@ public:
 };
 
 class Node final
-    : private std::variant<std::nullptr_t, Array, Dict, bool, int, double, std::string> {
+    : private std::variant<std::nullptr_t, Array, Dict, bool, int, double, std::string> { //не понял замечание
 public:
     using variant::variant;
 	using Value = variant;

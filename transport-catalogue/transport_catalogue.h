@@ -20,25 +20,22 @@ class TransportCatalogue {
 	
 	void AddBus(std::string_view bus_name, const std::vector<std::string_view>& stops, bool is_roundtrip);
 	const Bus* FindBus(std::string_view bus_name) const;
-	void AddInfoRoute(std::string_view bus_name, const std::vector<std::string_view>& stops);
 
-	size_t UniqueStopsCount(std::string_view bus_number) const;
 	const Info* GetInfoRoute(std::string_view request) const;
-
-	LenghRoute GetBusDistAndCurvature(const Bus* bus)const;
 	
-	std::set<std::string_view> GetBusesOfStop(const std::string_view& stop_name) const;
+	std::unordered_set<std::string_view> GetBusesOfStop(const Stop& stop) const;
 
 	void SetStopsDistance(const Stop* stop_lhs, const Stop* stop_rhs, int distance);
 	int GetStopsDistance(const Stop* stop_lhs, const Stop* stop_rhs)const;
 	
 	const std::deque<Bus>& GetAllBuses() const;
-
-	std::vector<const Bus*> GetSortedAllNonEmptyRoutes() const;
-  	std::vector<const Stop*> GetSortedAllNonEmptyStops() const;
+	const std::deque<Stop>& GetAllStops() const;
 
 	private:
-	
+	void AddInfoRoute(std::string_view bus_name, const std::vector<std::string_view>& stops);
+	size_t UniqueStopsCount(std::string_view bus_number) const;
+	LenghRoute GetBusDistAndCurvature(const Bus* bus)const;
+
 	void FillStopnameToBus(const Bus* bus);
 	
 	std::deque<Stop> all_stops_;
@@ -50,7 +47,7 @@ class TransportCatalogue {
 	std::deque<Info> all_info_route_;
 	std::unordered_map<std::string_view, Info* , std::hash<std::string_view>> info_route_;
 
-	std::unordered_map<std::string_view, std::set<std::string_view>> stop_to_busname_;
+	std::unordered_map<const Stop*, std::unordered_set<std::string_view>> stop_to_busname_;
 
 	std::unordered_map<std::pair<const Stop*, const Stop*>, int, StopsPairHasher> stops_distances_;
 };

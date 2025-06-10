@@ -5,6 +5,33 @@
 
 using namespace std::string_literals;
 
+std::vector<std::string_view> JsonReader::ParseRoute(const json::Dict &requests) {
+
+    std::vector<std::string_view> stops;
+    for (const auto &stop : requests.at("stops").AsArray()) {
+        stops.push_back(stop.AsString());
+    }
+
+    if (!requests.at("is_roundtrip").AsBool()) {
+        auto copy = stops;
+        stops.insert(stops.end(), ++copy.rbegin(), copy.rend());
+    }
+
+    return stops;
+}
+
+std::pair<const geo::Coordinates, std::map<std::string_view, int>> JsonReader::ParseStop(const json::Dict &requests) {
+    std::map<std::string_view, int> distances;
+
+    auto lat = requests.at("latitude"s).AsDouble();
+    auto lng = requests.at("longitude"s).AsDouble();
+    for (const auto& stop :requests.at("road_distances"s).AsDict()){
+        distances.insert({stop.first, stop.second.AsInt()});
+    }
+
+    return {{lat, lng}, distances};
+}
+
 void JsonReader::ParseBaseRequests(const json::Array &requests) {
     for (const auto &request : requests) {
         BaseRequestDescription request_description;
@@ -13,28 +40,15 @@ void JsonReader::ParseBaseRequests(const json::Array &requests) {
 
         if (request_map.at("type").AsString() == "Bus") {
             request_description.type = TypeRequest::qRoute;
-
-            for (const auto &stop : request_map.at("stops").AsArray()) {
-                request_description.stops.push_back(stop.AsString());
-            }
-
+            request_description.stops = ParseRoute(request_map);
             request_description.is_roundtrip = request_map.at("is_roundtrip").AsBool();
-            if (!request_description.is_roundtrip) {
-                size_t i = request_description.stops.size() - 1;
-                while (i > 0) {
-                    --i;
-                    request_description.stops.push_back(request_description.stops.at(i));
-                }
-            }
-
-        } else {
+        } 
+        
+        if (request_map.at("type").AsString() == "Stop") {
             request_description.type = TypeRequest::qStop;
-            request_description.coordinates.lat = request_map.at("latitude").AsDouble();
-            request_description.coordinates.lng = request_map.at("longitude").AsDouble();
-
-            for (const auto &stop : request_map.at("road_distances").AsDict()) {
-                request_description.distances.insert({stop.first, stop.second.AsInt()});
-            }
+            request_description.coordinates = ParseStop(request_map).first;
+            request_description.distances = ParseStop(request_map).second;
+            //ParseStop(request_map);
         }
 
         base_requests_.push_back(std::move(request_description));

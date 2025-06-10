@@ -15,7 +15,7 @@ int main() {
 
     std::ifstream j1("s10_final_opentest_1.json");
     std::ofstream j2("out.json");
-    std::ifstream test("s10_final_opentest_3_answer.json");
+    //std::ifstream test("s10_final_opentest_3_answer.json");
 
     reader.ParseStream(j1);
     reader.FillCatalogue(catalogue);

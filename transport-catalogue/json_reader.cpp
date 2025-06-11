@@ -48,7 +48,6 @@ void JsonReader::ParseBaseRequests(const json::Array &requests) {
             request_description.type = TypeRequest::qStop;
             request_description.coordinates = ParseStop(request_map).first;
             request_description.distances = ParseStop(request_map).second;
-            //ParseStop(request_map);
         }
 
         base_requests_.push_back(std::move(request_description));
@@ -183,64 +182,76 @@ void JsonReader::ParseRequests(const RequestHandler &handler, std::ostream &out)
     for (const auto &[id, type, name] : stat_requests_) {
         const auto route_info = handler.GetRouteInfo(name);
         switch (type) {
-            case TypeRequest::qRoute:
-                if(route_info != nullptr) {
-                    result.emplace_back(json::Dict{
-                        {"request_id", json::Node(id)},
-                        {"curvature", json::Node(static_cast<double>(route_info->curv))},
-                        {"route_length", json::Node(static_cast<int>(route_info->route_lengh))},
-                        {"stop_count", json::Node(static_cast<int>(route_info->stops_on_route))},
-                        {"unique_stop_count", json::Node(static_cast<int>(route_info->unique_stops))},
-                    });
-                } else {
-                    result.emplace_back(json::Dict{
-                        {"request_id", json::Node(id)},
-                        {"error_message", json::Node("not found"s)}
-                    });
-                }
-                break;
-            case TypeRequest::qStop:
-                if(handler.GetStop(name) == nullptr) {
-                    result.emplace_back(json::Dict{
-                        {"request_id", json::Node(id)},
-                        {"error_message", json::Node("not found"s)}
-                    });
-                } else {
-                    try {
-                        json::Array routes;
+        case TypeRequest::qRoute:
+             if(route_info != nullptr) {
+                result.emplace_back(json::Builder{}.
+                    StartDict().
+                    Key("request_id").Value(id).
+                    Key("curvature").Value(static_cast<double>(route_info->curv)).
+                    Key("route_length").Value(static_cast<int>(route_info->route_lengh)).
+                    Key("stop_count").Value(static_cast<int>(route_info->stops_on_route)).
+                    Key("unique_stop_count").Value(static_cast<int>(route_info->unique_stops)).
+                    EndDict().
+                Build()).AsDict();
+            } else {
+                result.emplace_back(json::Builder{}.
+                    StartDict().
+                    Key("request_id").Value(id).
+                    Key("error_message").Value("not found"s).
+                    EndDict().
+                Build()).AsDict();
+            }
 
-                        for (const auto &route : handler.GetRoutes(name)) {
-                            routes.emplace_back(std::string(route));
-                        }
+            break;
 
-                        result.emplace_back(json::Dict{
-                            {"request_id", json::Node(id)},
-                            {"buses", routes},
-                        });
+        case TypeRequest::qStop:
+            if(handler.GetStop(name) == nullptr){
+                result.emplace_back(json::Builder{}.
+                    StartDict().
+                    Key("request_id").Value(id).
+                    Key("error_message").Value("not found"s).
+                    EndDict().
+                    Build()).AsDict();
+            } else {
+                try {
+                    json::Array routes;
 
-                    } catch (const std::out_of_range &) {
-                        result.emplace_back(json::Dict{
-                            {"request_id", json::Node(id)},
-                            {"buses", json::Array{}}
-                        });
+                    for (const auto &route : handler.GetRoutes(name)) {
+                        routes.emplace_back(std::string(route));
                     }
-                }
 
-                
-                break;
-            case TypeRequest::qMap:
-                handler.RenderMap().Render(ss);
-                result.emplace_back(json::Dict{
-                    {"request_id", json::Node(id)},
-                    {"map", json::Node(ss.str())},
-                });
-                break;
-            default:
-                // Недостижимая ветка
-                __builtin_unreachable();
-                break;
+                    result.emplace_back(json::Builder{}.
+                        StartDict().
+                        Key("request_id").Value(id).
+                        Key("buses").Value(routes).
+                        EndDict().
+                        Build()).AsDict();
+                } catch (const std::out_of_range &) {
+                    result.emplace_back(json::Builder{}.
+                        StartDict().
+                        Key("request_id").Value(id).
+                        Key("buses").Value(json::Array{}).
+                        EndDict().
+                        Build()).AsDict();
+                }
+            }
+
+            break;
+
+        case TypeRequest::qMap:
+            handler.RenderMap().Render(ss);
+            result.emplace_back(json::Builder{}.
+            StartDict().
+                Key("request_id").Value(id).
+                Key("map").Value(ss.str()).
+                EndDict().
+                Build()).AsDict();
+            break;
+        default:
+            // Недостижимая ветка
+            __builtin_unreachable();
+            break;
         }
     }
-
-  json::Print(json::Document{result}, out);
+    json::Print(json::Document{result}, out);
 }

@@ -50,7 +50,7 @@ void TransportCatalogue::AddBus(std::string_view bus_name, const std::vector<std
 }
 
 size_t TransportCatalogue::UniqueStopsCount(std::string_view bus_number) const {
-    std::unordered_set<const Stop*> uniq_stops; // можно так?
+    std::unordered_set<const Stop*> uniq_stops;
 
     for(const auto& stop : busname_to_bus_.at(bus_number)->stops) {
         uniq_stops.insert(stopname_to_stop_.at(stop->stop_name));

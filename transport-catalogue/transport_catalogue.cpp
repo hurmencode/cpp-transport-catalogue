@@ -115,7 +115,7 @@ LenghRoute TransportCatalogue::GetBusDistAndCurvature(const Bus* bus) const {
     return {distance_by_stops, distance_by_stops / dist_by_coordinates};
 }
 
-std::unordered_set<std::string_view> TransportCatalogue::GetBusesOfStop(const Stop& stop) const {
+std::set<std::string_view> TransportCatalogue::GetBusesOfStop(const Stop& stop) const {
     auto result = stop_to_busname_.find(&stop);
     if(result == stop_to_busname_.end()){
         return {};
@@ -132,12 +132,38 @@ const Info* TransportCatalogue::GetInfoRoute(std::string_view request) const {
     return nullptr;
 }
 
-const std::deque<Bus>& TransportCatalogue::GetAllBuses() const {
-    return all_buses_;
+std::vector<const Bus*> TransportCatalogue::GetAllNonEmptyRoutes() const {
+    std::vector<const Bus*> ret;
+
+    for (const auto &route : all_buses_){
+        if (!route.stops.empty()) {
+            ret.push_back(&route);
+        }
+    }
+
+    // std::sort(ret.begin(), ret.end(), [](const auto lhs, const auto rhs) { return lhs->name < rhs->name; });
+    return ret;
 }
 
-const std::deque<Stop>& TransportCatalogue::GetAllStops() const {
-    return all_stops_;
+std::vector<const Stop*> TransportCatalogue::GetAllNonEmptyStops() const {
+    std::vector<const Stop*> ret;
+
+    for (const auto &stop : all_stops_) {
+        if (!stop.routes.empty()) {
+            ret.push_back(&stop);
+        }
+    }
+
+    // std::sort(ret.begin(), ret.end(), [](const auto lhs, const auto rhs) { return lhs->stop_name < rhs->stop_name; });
+    return ret;
 }
+
+// const std::deque<Bus>& TransportCatalogue::GetAllBuses() const {
+//     return all_buses_;
+// }
+
+// const std::deque<Stop>& TransportCatalogue::GetAllStops() const {
+//     return all_stops_;
+// }
 
 }

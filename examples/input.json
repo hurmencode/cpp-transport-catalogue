@@ -1,0 +1,253 @@
+{
+  "base_requests": [
+    {
+      "type": "Stop",
+      "name": "Вокзал",
+      "latitude": 43.5855,
+      "longitude": 39.72,
+      "road_distances": {
+        "Улица Докучаева": 1210,
+        "Стадион": 1890
+      }
+    },
+    {
+      "type": "Stop",
+      "name": "Морской порт",
+      "latitude": 43.581,
+      "longitude": 39.725,
+      "road_distances": {
+        "Площадь Ленина": 1730
+      }
+    },
+    {
+      "type": "Stop",
+      "name": "Улица Докучаева",
+      "latitude": 43.592,
+      "longitude": 39.729,
+      "road_distances": {
+        "Электросети": 1000
+      }
+    },
+    {
+      "type": "Stop",
+      "name": "Электросети",
+      "latitude": 43.5987,
+      "longitude": 39.7306,
+      "road_distances": {}
+    },
+    {
+      "type": "Stop",
+      "name": "Улица Лизы Чайкиной",
+      "latitude": 43.605,
+      "longitude": 39.727,
+      "road_distances": {
+        "Электросети": 950
+      }
+    },
+    {
+      "type": "Stop",
+      "name": "Парк Ривьера",
+      "latitude": 43.61,
+      "longitude": 39.736,
+      "road_distances": {
+        "Улица Лизы Чайкиной": 1290,
+        "Цирк": 1030
+      }
+    },
+    {
+      "type": "Stop",
+      "name": "Цирк",
+      "latitude": 43.603,
+      "longitude": 39.74,
+      "road_distances": {
+        "Электросети": 1120
+      }
+    },
+    {
+      "type": "Stop",
+      "name": "Рынок",
+      "latitude": 43.596,
+      "longitude": 39.744,
+      "road_distances": {
+        "Университет": 970,
+        "Цирк": 1190
+      }
+    },
+    {
+      "type": "Stop",
+      "name": "Университет",
+      "latitude": 43.59,
+      "longitude": 39.75,
+      "road_distances": {}
+    },
+    {
+      "type": "Stop",
+      "name": "Больница",
+      "latitude": 43.584,
+      "longitude": 39.747,
+      "road_distances": {
+        "Университет": 940
+      }
+    },
+    {
+      "type": "Stop",
+      "name": "Стадион",
+      "latitude": 43.58,
+      "longitude": 39.738,
+      "road_distances": {}
+    },
+    {
+      "type": "Stop",
+      "name": "Площадь Ленина",
+      "latitude": 43.589,
+      "longitude": 39.736,
+      "road_distances": {
+        "Цирк": 2160,
+        "Стадион": 1310,
+        "Рынок": 1280
+      }
+    },
+    {
+      "type": "Stop",
+      "name": "Дендрарий",
+      "latitude": 43.57,
+      "longitude": 39.71,
+      "road_distances": {}
+    },
+    {
+      "type": "Bus",
+      "name": "14",
+      "stops": [
+        "Вокзал",
+        "Улица Докучаева",
+        "Электросети",
+        "Улица Лизы Чайкиной",
+        "Парк Ривьера",
+        "Цирк",
+        "Площадь Ленина",
+        "Стадион",
+        "Вокзал"
+      ],
+      "is_roundtrip": true
+    },
+    {
+      "type": "Bus",
+      "name": "22к",
+      "stops": [
+        "Морской порт",
+        "Площадь Ленина",
+        "Рынок",
+        "Университет",
+        "Больница"
+      ],
+      "is_roundtrip": false
+    },
+    {
+      "type": "Bus",
+      "name": "7",
+      "stops": [
+        "Электросети",
+        "Цирк",
+        "Рынок",
+        "Университет"
+      ],
+      "is_roundtrip": false
+    }
+  ],
+  "render_settings": {
+    "width": 1200.0,
+    "height": 760.0,
+    "padding": 60.0,
+    "line_width": 14.0,
+    "stop_radius": 5.0,
+    "bus_label_font_size": 20,
+    "bus_label_offset": [
+      7.0,
+      15.0
+    ],
+    "stop_label_font_size": 18,
+    "stop_label_offset": [
+      7.0,
+      -3.0
+    ],
+    "underlayer_color": [
+      255,
+      255,
+      255,
+      0.85
+    ],
+    "underlayer_width": 3.0,
+    "color_palette": [
+      "green",
+      [
+        255,
+        160,
+        0
+      ],
+      "red"
+    ]
+  },
+  "routing_settings": {
+    "bus_wait_time": 6,
+    "bus_velocity": 40
+  },
+  "stat_requests": [
+    {
+      "id": 1,
+      "type": "Bus",
+      "name": "14"
+    },
+    {
+      "id": 2,
+      "type": "Bus",
+      "name": "22к"
+    },
+    {
+      "id": 3,
+      "type": "Bus",
+      "name": "7"
+    },
+    {
+      "id": 4,
+      "type": "Stop",
+      "name": "Электросети"
+    },
+    {
+      "id": 5,
+      "type": "Stop",
+      "name": "Рынок"
+    },
+    {
+      "id": 6,
+      "type": "Stop",
+      "name": "Дендрарий"
+    },
+    {
+      "id": 7,
+      "type": "Route",
+      "from": "Вокзал",
+      "to": "Университет"
+    },
+    {
+      "id": 8,
+      "type": "Route",
+      "from": "Морской порт",
+      "to": "Парк Ривьера"
+    },
+    {
+      "id": 9,
+      "type": "Route",
+      "from": "Вокзал",
+      "to": "Дендрарий"
+    },
+    {
+      "id": 10,
+      "type": "Bus",
+      "name": "999"
+    },
+    {
+      "id": 11,
+      "type": "Map"
+    }
+  ]
+}
